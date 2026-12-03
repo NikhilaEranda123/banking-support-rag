@@ -9,3 +9,10 @@
 ## 2026-12-03: Exposed API key
 - **What happened:** I pasted my key into a chat while debugging
 - **Fix / lesson:** deleted it in AI Studio and created a new one; keys go only in environment variables
+
+## 2026-12-03: Seven compile errors caused by one wrong file type
+- **What I asked:** for the Day 3 code (EmbeddingClient interface, Gemini client, ingestion service)
+- **What the tool gave:** correct Java code for an `interface`, but the steps said only "create `EmbeddingClient.java`" and didn't say to pick "Interface" in IntelliJ's New Java Class dialog
+- **What happened:** the dialog's default is "Class", so the file was created as `public class EmbeddingClient`. `mvnw spring-boot:run` failed with 7 errors ("missing method body", "interface expected here", "is not public")
+- **How I caught it:** read the compiler output and noticed all 7 errors pointed back to `EmbeddingClient`, so there was probably one root cause
+- **Fix / lesson:** changed `class` to `interface`; `clean compile` then succeeded. Lessons: read the first errors and look for a single cause; check the generated file's first line against the code I was given; compile before running
