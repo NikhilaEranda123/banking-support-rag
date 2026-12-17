@@ -16,6 +16,23 @@ public class ChunkRepository {
         this.jdbc = jdbc;
     }
 
+    public List<RetrievedChunk> findNearest(float[] queryEmbedding, int limit) {
+        String vector = toVectorLiteral(queryEmbedding);
+        return jdbc.query(
+                "SELECT id, doc_id, doc_title, section, content, "
+                        + "1 - (embedding <=> ?::vector) AS similarity "
+                        + "FROM faq_chunks WHERE embedding IS NOT NULL "
+                        + "ORDER BY embedding <=> ?::vector LIMIT ?",
+                (rs, rowNum) -> new RetrievedChunk(
+                        rs.getLong("id"),
+                        rs.getString("doc_id"),
+                        rs.getString("doc_title"),
+                        rs.getString("section"),
+                        rs.getString("content"),
+                        rs.getDouble("similarity")),
+                vector, vector, limit);
+    }
+
     @Transactional
     public void replaceDocument(String docId, List<Chunker.Chunk> chunks,
                                 List<float[]> embeddings, String model) {

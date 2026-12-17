@@ -1,4 +1,4 @@
-package ingestion;
+package com.nikhila.bankassistant.ingestion;
 
 import com.nikhila.bankassistant.ingestion.Chunker;
 import org.junit.jupiter.api.Test;
